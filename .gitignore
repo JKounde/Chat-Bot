@@ -1,0 +1,7 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# Docker data (modèles, historique, clés, etc.)
+data_docker_ollama/

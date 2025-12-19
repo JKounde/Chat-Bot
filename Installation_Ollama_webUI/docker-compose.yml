@@ -1,0 +1,33 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      # Modifiez la ligne ci-dessous avec VOTRE chemin
+      # Syntaxe Linux/Mac :
+      - ./../data_docker_ollama:/root/.ollama
+      
+    restart: always
+    # Décommentez pour Nvidia
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    ports:
+      - "3000:8080"
+    volumes:
+      # Sauvegarde l'historique de chat sur le disque externe
+      - ./../data_docker_ollama/open-webui_data:/app/backend/data
+    environment:
+      # Dit à l'interface où trouver Ollama
+      - OLLAMA_BASE_URL=http://ollama:11434/
+
+    restart: always
